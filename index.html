@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator-box {
+      background: linear-gradient(#e6e6e6, #ffffff);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    input[type="number"], input[readonly] {
+      width: 180px;
+      padding: 10px;
+      margin: 10px 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .button-row {
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-blue {
+      background-color: #337ab7;
+    }
+
+    .btn-blue:hover {
+      background-color: #286090;
+    }
+
+    .btn-red {
+      background-color: #d9534f;
+    }
+
+    .btn-red:hover {
+      background-color: #c9302c;
+    }
+
+    .result-box {
+      margin-top: 10px;
+    }
+
+    input[readonly] {
+      background-color: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-box">
+    <h2>Simple calculator</h2>
+
+    <input type="number" id="num1" placeholder="NUMBER e.g. 1337">
+    <input type="number" id="num2" placeholder="NUMBER e.g. 2108"><br>
+
+    <div class="button-row">
+      <button class="btn-blue" onclick="calculate('+')">+ Add</button>
+      <button class="btn-blue" onclick="calculate('-')">- Subtract</button>
+      <button class="btn-blue" onclick="calculate('/')">/ Divide</button>
+      <button class="btn-blue" onclick="calculate('')"> Multiply</button>
+    </div>
+
+    <div class="result-box">
+      <input type="text" id="result" placeholder="Result" readonly>
+      <button class="btn-red" onclick ="clearCalc()">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    function calculate(op) {
+      const num1 = parseFloat(document.getElementById("num1").value);
+      const num2 = parseFloat(document.getElementById("num2").value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        alert("Please enter valid numbers.");
+        return;
+      }
+
+      switch(op) {
+        case '+': result = num1 + num2; break;
+        case '-': result = num1 - num2; break;
+        case '*': result = num1 * num2; break;
+        case '/': result = num2 !== 0 ? num1 / num2 : "Cannot divide by zero"; break;
+      }
+
+      document.getElementById("result").value = result;
+    }
+
+    function clearCalc() {
+      document.getElementById("num1").value = '';
+      document.getElementById("num2").value = '';
+      document.getElementById("result").value = '';
+    }
+  </script>
+
+</body>
+</html>
